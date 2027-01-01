@@ -7,6 +7,7 @@ import ResultsScreen from "./components/ResultsScreen";
 import {
   generateRace,
   rerollTrack,
+  resetHistory,
 } from "./utils/randomiser";
 
 export default function App() {
@@ -27,6 +28,13 @@ export default function App() {
       setError(err.message);
     }
   }
+
+  function handleResetHistory() {
+  resetHistory();
+  window.alert(
+    "Randomiser history has been reset. All eligible selections are available again."
+  );
+}
 
   function handleRandomiseAgain() {
     try {
@@ -91,11 +99,12 @@ export default function App() {
       {screen === "results" && results && (
         <>
           <ResultsScreen
-            results={results}
-            onRandomiseAgain={handleRandomiseAgain}
-            onBack={() => setScreen("setup")}
-            onRerollTrack={handleRerollTrack}
-          />
+  results={results}
+  onRandomiseAgain={handleRandomiseAgain}
+  onBack={() => setScreen("setup")}
+  onRerollTrack={handleRerollTrack}
+  
+/>
 
           {error && (
             <p className="error-message">
@@ -104,6 +113,17 @@ export default function App() {
           )}
         </>
       )}
+
+      <footer className="sonic-footer">
+  <button
+    type="button"
+    className="footer-reset-link"
+    onClick={handleResetHistory}
+  >
+    🔄 Reset Randomiser History
+  </button>
+</footer>
+
 
     </div>
   );

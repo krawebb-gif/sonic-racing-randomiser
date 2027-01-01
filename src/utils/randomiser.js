@@ -13,6 +13,13 @@ const history = {
   tracks: [],
 };
 
+export function resetHistory() {
+  history.characters.length = 0;
+  history.vehicles.length = 0;
+  history.cups.length = 0;
+  history.tracks.length = 0;
+}
+
 function randomIndex(length) {
   if (length <= 0) {
     throw new Error("Cannot select from an empty list.");

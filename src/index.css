@@ -261,3 +261,69 @@ button { font-family: inherit; cursor: pointer; }
 .results-card {
   background: rgba(255, 255, 255, 0.85);
 }
+
+/* ===================================
+   RESET HISTORY BUTTON
+   =================================== */
+
+.reset-history-button {
+  background: rgba(255, 255, 255, 0.85);
+  color: #06316f;
+
+  border: 2px solid #45e6ff;
+  border-radius: 12px;
+
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: bold;
+
+  transition: background 0.2s;
+}
+
+.reset-history-button:hover {
+  background: #dffaff;
+}
+
+/* ===================================
+   SONIC FOOTER
+   =================================== */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.setup-screen,
+.animation-screen,
+.results-screen {
+  width: 100%;
+  flex: 1;
+}
+
+.sonic-footer {
+  width: 100%;
+  margin-top: auto;
+
+  padding: 10px 15px;
+  text-align: center;
+
+  background: rgba(0, 35, 95, 0.75);
+  border-top: 2px solid #45e6ff;
+}
+
+.footer-reset-link {
+  background: none;
+  border: none;
+
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: bold;
+
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-reset-link:hover {
+  color: #45e6ff;
+}

@@ -1,7 +1,25 @@
 /* SONIC RACING CROSSWORLDS RANDOMISER */
 :root { font-family: Arial, Helvetica, sans-serif; color: #fff; background: #0646a6; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(circle at top, #1585e8 0%, #0646a6 55%, #021c56 100%); }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background-color: #0646a6;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 35, 95, 0.35),
+      rgba(0, 20, 70, 0.55)
+    ),
+    url("/images/sonicbg.jpg");
+
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 button { font-family: inherit; cursor: pointer; }
 .app { min-height: 100vh; }
 
@@ -144,4 +162,102 @@ button { font-family: inherit; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sonic-reel.spinning, .animation-card, .loading-dots span { animation: none; }
+}
+
+/* ===================================
+   SONIC BACKGROUND MOBILE FIX
+   =================================== */
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+    background-position: center top;
+  }
+}
+
+
+/* ===================================
+   SONIC COLOUR AND TRANSPARENCY
+   =================================== */
+
+/* Main white cards */
+
+.setup-card,
+.animation-card,
+.results-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Selected player and race options */
+
+.option-button.selected {
+  background: #45e6ff;
+  color: #06316f;
+  border-color: #00b8e6;
+  box-shadow: 0 4px 0 #008db3;
+}
+
+/* Main start and randomise buttons */
+
+.start-button {
+  background: #45e6ff;
+  color: #06316f;
+  box-shadow: 0 6px 0 #008db3;
+}
+
+.start-button:hover {
+  background: #78efff;
+}
+
+.start-button:active {
+  box-shadow: 0 2px 0 #008db3;
+}
+
+/* Back to setup button */
+
+.back-button {
+  background: #45e6ff;
+  color: #06316f;
+}
+
+/* Randomise another track button */
+
+.reroll-button {
+  background: #45e6ff;
+  color: #06316f;
+}
+
+/* Vehicle type banner */
+
+.vehicle-type-banner {
+  background: #45e6ff;
+  color: #06316f;
+}
+
+/* Spinning fruit-machine reels */
+
+.sonic-reel.spinning {
+  background: #e0faff;
+  border-color: #45e6ff;
+  box-shadow: 0 0 15px rgba(69, 230, 255, 0.5);
+}
+
+.sonic-reel.spinning .reel-value {
+  color: #006f9c;
+}
+
+/* Loading animation dots */
+
+.loading-dots span {
+  background: #45e6ff;
+}
+
+/* ===================================
+   RESULTS SCREEN READABILITY
+   =================================== */
+
+.results-card {
+  background: rgba(255, 255, 255, 0.85);
 }
